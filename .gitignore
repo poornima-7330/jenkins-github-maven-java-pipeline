@@ -1,0 +1,15 @@
+# Maven
+maven-app/target/
+*.war
+*.class
+
+# Tomcat (if extracted alongside this repo for local testing)
+apache-tomcat-*/
+
+# OS / editor junk
+.DS_Store
+*.swp
+*~
+
+# Jenkins local workspace artifacts (if testing locally)
+.jenkins/

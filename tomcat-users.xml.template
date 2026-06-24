@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  tomcat-users.xml.template
+
+  Location in a real install: apache-tomcat-9.0.73/conf/tomcat-users.xml
+
+  Defines the users/roles needed to:
+    - Log into the Tomcat Manager web UI         (manager-gui)
+    - Log into the Tomcat Host Manager web UI    (admin-gui)
+    - Let Jenkins deploy WAR files via script/API (manager-script)
+
+  IMPORTANT: Replace every CHANGE_ME below with your own strong, unique password
+  before using this anywhere beyond a personal lab. Never commit real credentials.
+-->
+<tomcat-users xmlns="http://tomcat.apache.org/xml"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://tomcat.apache.org/xml tomcat-users.xsd"
+              version="1.0">
+
+  <!-- Human login via the Manager web UI -->
+  <role rolename="manager-gui" />
+  <user username="tomcat" password="CHANGE_ME" roles="manager-gui" />
+
+  <!-- Human login via the Host Manager web UI -->
+  <role rolename="admin-gui" />
+  <user username="admin" password="CHANGE_ME" roles="manager-gui,admin-gui" />
+
+  <!-- Used by Jenkins (the "Deploy to container" plugin) to push WAR files -->
+  <role rolename="manager-script" />
+  <user username="jenkins-deployer" password="CHANGE_ME" roles="manager-script" />
+
+</tomcat-users>

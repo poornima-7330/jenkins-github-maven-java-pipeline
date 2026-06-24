@@ -1,0 +1,27 @@
+<!--
+  context.xml.template
+
+  Location in a real install: apache-tomcat-9.0.73/webapps/manager/META-INF/context.xml
+
+  By default, the Tomcat Manager app only allows access from localhost (127.0.0.1).
+  To reach it remotely (e.g. from Jenkins or your browser), the RemoteAddrValve's
+  "allow" pattern needs to be opened up.
+
+  CAUTION: allow=".*" permits access from ANY IP address. This is fine for a
+  personal learning sandbox but is not safe for a production or public-facing
+  server. For anything beyond a lab, restrict this to specific IP ranges
+  (e.g. your Jenkins server's private IP) instead of ".*".
+-->
+
+<Context antiResourceLocking="false" privileged="true" >
+  <Valve className="org.apache.catalina.valves.RemoteAddrValve"
+         allow=".*" />
+</Context>
+
+<!--
+  Steps:
+    1. cd apache-tomcat-9.0.73/webapps/manager/META-INF
+    2. vi context.xml
+    3. Find the <Valve> tag's "allow" attribute and change it to ".*"
+    4. Save (:wq) and restart Tomcat
+-->

@@ -1,0 +1,23 @@
+<!--
+  server.xml.template
+
+  This is NOT a full server.xml — it's a snippet showing the one change needed.
+  In your real apache-tomcat-9.0.73/conf/server.xml, find the HTTP connector
+  (default port 8080) and change it to 9090 so it doesn't collide with Jenkins,
+  which also defaults to 8080.
+
+  Find this block (usually near the top-level <Service> element):
+-->
+
+<Connector port="9090" protocol="HTTP/1.1"
+           connectionTimeout="20000"
+           redirectPort="8443" />
+
+<!--
+  Steps:
+    1. vi conf/server.xml
+    2. Search for: Connector port="8080"
+    3. Press 'i' to enter insert mode, change 8080 -> 9090
+    4. Press Esc, then type :wq to save and quit
+    5. Restart Tomcat (./shutdown.sh && ./startup.sh)
+-->
